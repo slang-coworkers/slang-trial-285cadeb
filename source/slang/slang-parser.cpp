@@ -6953,6 +6953,7 @@ Stmt* parseCompileTimeForStmt(Parser* parser)
     CompileTimeForStmt* stmt = parser->astBuilder->create<CompileTimeForStmt>();
     stmt->scopeDecl = scopeDecl;
 
+    parser->FillPosition(stmt);
 
     parser->ReadToken("for");
     parser->ReadToken(TokenType::LParent);

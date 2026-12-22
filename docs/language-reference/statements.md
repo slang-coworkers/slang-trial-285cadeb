@@ -263,3 +263,5 @@ The semantics of a compile-time for statement are as if it were expanded into:
 	<body statement>
 }
 ```
+
+> ⚠️ **Deprecated:** The compile-time `for` statement is deprecated as of Slang 2025 and is removed in Slang 202c. Use the `[ForceUnroll]` attribute on a regular `for` loop to force unrolling instead.
