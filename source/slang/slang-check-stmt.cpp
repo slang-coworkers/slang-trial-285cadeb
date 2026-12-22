@@ -326,6 +326,18 @@ void SemanticsStmtVisitor::visitCompileTimeForStmt(CompileTimeForStmt* stmt)
 {
     WithOuterStmt subContext(this, stmt);
 
+    // Compile-time `$for` is being phased out in favor of `[ForceUnroll]` on a
+    // regular `for` loop: deprecated from Slang 2025, removed from Slang 202c.
+    auto languageVersion = getShared()->getLanguageVersion();
+    if (languageVersion >= SLANG_LANGUAGE_VERSION_202C)
+    {
+        getSink()->diagnose(Diagnostics::CompileTimeForRemoved{.stmt = stmt});
+    }
+    else if (languageVersion >= SLANG_LANGUAGE_VERSION_2025)
+    {
+        getSink()->diagnose(Diagnostics::DeprecatedCompileTimeFor{.stmt = stmt});
+    }
+
     stmt->varDecl->type.type = m_astBuilder->getIntType();
     addModifier(stmt->varDecl, m_astBuilder->create<ConstModifier>());
     stmt->varDecl->setCheckState(DeclCheckState::DefinitionChecked);

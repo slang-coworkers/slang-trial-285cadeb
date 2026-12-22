@@ -3418,6 +3418,20 @@ err(
     span { loc = "location", message = "loops inside a differentiable function need to provide either '[MaxIters(n)]' or '[ForceUnroll]' attribute." }
 )
 
+warning(
+    "deprecated-compile-time-for",
+    30525,
+    "compile-time '$for' is deprecated",
+    span { loc = "stmt:Stmt", message = "compile-time '$for' is deprecated and will be removed in Slang 202c; use '[ForceUnroll]' on a regular 'for' loop instead." }
+)
+
+err(
+    "compile-time-for-removed",
+    30526,
+    "compile-time '$for' has been removed in Slang 202c",
+    span { loc = "stmt:Stmt", message = "compile-time '$for' has been removed in Slang 202c; use '[ForceUnroll]' on a regular 'for' loop instead." }
+)
+
 -- Switch (306xx)
 
 err(
