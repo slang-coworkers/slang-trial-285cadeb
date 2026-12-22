@@ -42,6 +42,9 @@ Slang language version 2025 brings these changes on top of the legacy language:
 - Modifier `volatile` has been deprecated in Slang. See GitHub issue
   [#10614](https://github.com/shader-slang/slang/issues/10614) for details. The modifier is still accepted
   in GLSL source code for compatibility reasons.
+- The compile-time `for` statement (`$for`) has been deprecated. Use the `[ForceUnroll]` attribute
+  on a regular `for` loop to force unrolling instead. The compiler emits warning `30525` for
+  compile-time `$for`.
 
 ## Slang 2026
 
@@ -87,3 +90,6 @@ Slang language version 202c brings these changes on top of Slang 2026:
   it is now a regular conversion. To maintain the previous semantics, a constructor call with no arguments can
   be used instead (e.g., `MyStruct()`). See GitHub issue
   [#12045](https://github.com/shader-slang/slang/issues/12045) for details.
+- The compile-time `for` statement (`$for`) has been removed. Use the `[ForceUnroll]` attribute
+  on a regular `for` loop to force unrolling instead. The compiler rejects compile-time `$for`
+  with error `30526`.
